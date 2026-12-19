@@ -106,3 +106,29 @@
 2. 03-ssh-hardened — состояние после усиления защиты SSH.
 
 Снимок 01-clean-install отсутствует, поскольку виртуальная машина первоначально использовалась для выполнения другой практической работы.
+
+## 8. Веб-сервер
+
+Установленный пакет: nginx.
+
+Конфигурация:
+- Основной файл: /etc/nginx/sites-available/devops-site
+- Активная конфигурация: /etc/nginx/sites-enabled/devops-site
+- HTTP: 80, HTTPS: 443
+- Имя ресурса: devops.local
+
+Каталог сайта: /var/www/devops-site
+- Владелец и группа: devops:devops
+- Права каталога: 755
+- Права файлов: 644
+
+TLS:
+- Сертификат: /etc/ssl/certs/devops.crt (root:root, 644)
+- Закрытый ключ: /etc/ssl/private/devops.key (root:root, 600)
+- Срок действия: 19.12.2026–19.12.2027 (365 дней).
+
+Команда создания сертификата:
+
+sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/devops.key -out /etc/ssl/certs/devops.crt -subj "/CN=devops.local" -addext "subjectAltName=DNS:devops.local"
+
+Конфигурация Nginx и параметры доступа также использовались при разработке Ansible-роли в практической работе № 11.
